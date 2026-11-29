@@ -10,11 +10,23 @@ using System.Windows.Forms;
 
 namespace ApplicationLab6
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
-        public Form1()
+        public event EventHandler ToGuessAnswerFormButtonPressed;
+        public event EventHandler ToWorkWithArraysButtonPressed;
+        public MainForm()
         {
             InitializeComponent();
+        }
+
+        private void ToGuessAnswerForm(object sender, EventArgs e)
+        {
+            ToGuessAnswerFormButtonPressed?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void ToWorkWithArrayForm(object sender, EventArgs e)
+        {
+            ToWorkWithArraysButtonPressed?.Invoke(this, EventArgs.Empty);
         }
     }
 }

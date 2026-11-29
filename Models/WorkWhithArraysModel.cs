@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ApplicationLab6.Interfaces
+namespace ApplicationLab6.Models
 {
-    internal interface INavigator
+    internal class WorkWhithArraysModel
     {
     }
 }

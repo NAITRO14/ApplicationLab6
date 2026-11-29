@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ApplicationLab6.Fatories.Forms;
+using ApplicationLab6.Presenters;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +18,18 @@ namespace ApplicationLab6
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            //factories
+            var guessResultPresenterFactory = new GuessResultFormPresenterFactory();
+            var workWithArraysPresenterFactory = new WorkWithArraysPresenterFactory();
+
+            //basic setup
+            var mainForm = new MainForm();
+
+            var navigator = new Navigator(mainForm, guessResultPresenterFactory, workWithArraysPresenterFactory);
+            var presenter = new MainFormPresenter(navigator, mainForm);
+
+            Application.Run(presenter._mainForm);
         }
     }
 }
