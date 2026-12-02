@@ -1,6 +1,6 @@
 ﻿using ApplicationLab6.EventArguments;
 using ApplicationLab6.Views;
-using MainProject_frm2.Apps;
+using ApplicationLab6.Models;
 using System;
 using System.Windows.Forms;
 

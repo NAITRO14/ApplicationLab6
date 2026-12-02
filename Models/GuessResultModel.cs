@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Data;
 
-namespace MainProject_frm2.Apps
+namespace ApplicationLab6.Models
 {
     /// <summary>
     /// Функционал кейса для подсчета функции

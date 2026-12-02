@@ -7,7 +7,7 @@ namespace ApplicationLab6.Views
     public partial class GuessResultView : Form
     {
         private int secCount = 0;
-        private int maxSecCount = 5;
+        private int maxSecCount = 30;
 
         public event EventHandler<CheckAnswerArguments> CheckRequired; 
         public event EventHandler<CheckAnswerArguments> SetArgumentsRequired;
@@ -21,7 +21,7 @@ namespace ApplicationLab6.Views
 
             CheckButton.Click += CheckAnswer;
             SetABButton.Click += SetNewArguments;
-            SetAttemptsButton.Click += (sender, e) => SetAttemptsRequired?.Invoke(this, new CheckAnswerArguments(HowManyAttemptsComboBox.SelectedIndex+1));
+            SetAttemptsButton.Click += SetAttempts;
 
             timer1.Interval = 1_000;
             timer1.Tick += OnTick;
@@ -34,6 +34,12 @@ namespace ApplicationLab6.Views
             {
                 HowManyAttemptsComboBox.Items.Add((i+1).ToString());
             }
+        }
+
+        private void SetAttempts(object sender, EventArgs e)
+        {
+            ShowMessage("Попытки установлены", "Уведомление", false);
+            SetAttemptsRequired?.Invoke(this, new CheckAnswerArguments(HowManyAttemptsComboBox.SelectedIndex + 1));
         }
 
         private void OnTick(object sender, EventArgs e)
