@@ -14,6 +14,7 @@ namespace ApplicationLab6
     {
         public event EventHandler ToGuessAnswerFormButtonPressed;
         public event EventHandler ToWorkWithArraysButtonPressed;
+        public EventHandler ToGameFormButtonPressed;
         public MainForm()
         {
             InitializeComponent();
@@ -27,6 +28,11 @@ namespace ApplicationLab6
         private void ToWorkWithArrayForm(object sender, EventArgs e)
         {
             ToWorkWithArraysButtonPressed?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void ToGameForm(object sender, EventArgs e)
+        {
+            ToGameFormButtonPressed?.Invoke(this, EventArgs.Empty);
         }
     }
 }

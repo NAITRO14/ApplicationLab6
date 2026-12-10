@@ -1,10 +1,5 @@
 ﻿using ApplicationLab6.Fatories.Forms;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
+using ApplicationLab6.Fatories.Presenters;
 using System.Windows.Forms;
 
 namespace ApplicationLab6
@@ -14,15 +9,18 @@ namespace ApplicationLab6
     /// </summary>
     internal class Navigator
     {
-        private readonly GuessResultFormPresenterFactory _guessResultFormPresenterFactory;
+        
+        private readonly GuessResultPresenterFactory _guessResultFormPresenterFactory;
         private readonly WorkWithArraysPresenterFactory _workWithArraysPresenterFactory;
+        private readonly GamePresenterFactory _gamePresenterFactory;
         private Form _currentForm;
         private MainForm _mainForm;
 
-        public Navigator(MainForm mainForm, GuessResultFormPresenterFactory GuessResultFormPresenterFactory, 
-            WorkWithArraysPresenterFactory workWithArraysPresenterFactory  )
+        public Navigator(MainForm mainForm, GuessResultPresenterFactory guessResultFormPresenterFactory, 
+            WorkWithArraysPresenterFactory workWithArraysPresenterFactory, GamePresenterFactory gamePresenterFactory)
         {
-            _guessResultFormPresenterFactory = GuessResultFormPresenterFactory;
+            _guessResultFormPresenterFactory = guessResultFormPresenterFactory;
+            _gamePresenterFactory = gamePresenterFactory;
             _currentForm = mainForm;
             _mainForm = mainForm;
             this._workWithArraysPresenterFactory = workWithArraysPresenterFactory;
@@ -33,6 +31,16 @@ namespace ApplicationLab6
             _currentForm.Hide();
 
             var presenter = _workWithArraysPresenterFactory.Create(this);
+            _currentForm = presenter._view;
+
+            presenter._view.Show();
+        }
+
+        public void ShowGameForm()
+        {
+            _currentForm.Hide();
+
+            var presenter = _gamePresenterFactory.Create(this);
             _currentForm = presenter._view;
 
             presenter._view.Show();

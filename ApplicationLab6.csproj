@@ -47,16 +47,51 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="EventArguments\CheckAnswerArguments.cs" />
+    <Compile Include="EventArguments\GameEventArgs.cs" />
     <Compile Include="EventArguments\WorkWithArraysArguments.cs" />
-    <Compile Include="Fatories\Forms\GuessResultFormPresenterFactory.cs" />
-    <Compile Include="Fatories\Forms\WorkWithArraysPresenterFactory.cs" />
+    <Compile Include="Fatories\Presenters\GamePresenterFactory.cs" />
+    <Compile Include="Fatories\Presenters\GuessResultPresenterFactory.cs" />
+    <Compile Include="Fatories\Presenters\WorkWithArraysPresenterFactory.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\Bishop.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\CheckMyPathFunctions.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\ChessPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\KingPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\KnightPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\PawnPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\QueenPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\ChessPieces\RookPiece.cs" />
+    <Compile Include="Models\GameLogic\Chess\EventArguments\EatenArgs.cs" />
+    <Compile Include="Models\GameLogic\Chess\EventArguments\GameOverArgs.cs" />
+    <Compile Include="Models\GameLogic\Chess\EventArguments\WinArgs.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\AnotherPieceIsAlredyInHandException.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\GameOverException.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\KingDoesntLeaveInCheckException.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\PieceCantGoThere.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\ThereIsAnotherTeamTurnException.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\ThereIsNoPieceExeption.cs" />
+    <Compile Include="Models\GameLogic\Chess\Exeptions\ThereIsNoSquaresToGoException.cs" />
+    <Compile Include="Models\GameLogic\Chess\Factories\GameGetter.cs" />
+    <Compile Include="Models\GameLogic\Chess\GeneralProjectSettings.cs" />
+    <Compile Include="Models\GameLogic\Chess\General\Field.cs" />
+    <Compile Include="Models\GameLogic\Chess\General\FieldSquare.cs" />
+    <Compile Include="Models\GameLogic\Chess\General\Game.cs" />
+    <Compile Include="Models\GameLogic\Chess\General\Team.cs" />
+    <Compile Include="Models\GameLogic\Chess\Tests.cs" />
+    <Compile Include="Models\GameLogic\GameModel.cs" />
     <Compile Include="Models\GuessResultModel.cs" />
-    <Compile Include="Models\WorkWhithArraysModel.cs" />
+    <Compile Include="Models\WorkWithArrays\WorkWhithArraysModel.cs" />
     <Compile Include="Models\WorkWithArrays\ArrayInterface.cs" />
     <Compile Include="Navigator.cs" />
+    <Compile Include="Presenters\GameFormPresenter.cs" />
     <Compile Include="Presenters\GuessResultFormPresenter.cs" />
     <Compile Include="Presenters\MainFormPresenter.cs" />
     <Compile Include="Presenters\WorkWithArraysPresenter.cs" />
+    <Compile Include="Views\GameFormView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\GameFormView.Designer.cs">
+      <DependentUpon>GameFormView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\GuessResultView.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -77,6 +112,9 @@
     <Compile Include="Views\WorkWithArraysView.Designer.cs">
       <DependentUpon>WorkWithArraysView.cs</DependentUpon>
     </Compile>
+    <Compile Include="VisualFieldSquareInterface.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -86,6 +124,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Views\GameFormView.resx">
+      <DependentUpon>GameFormView.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\GuessResultView.resx">
       <DependentUpon>GuessResultView.cs</DependentUpon>
     </EmbeddedResource>

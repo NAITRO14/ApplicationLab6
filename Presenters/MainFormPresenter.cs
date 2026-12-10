@@ -19,6 +19,7 @@ namespace ApplicationLab6.Presenters
 
             _mainForm.ToGuessAnswerFormButtonPressed += ToGuessResultForm;
             _mainForm.ToWorkWithArraysButtonPressed += ToWorkWithArraysForm;
+            _mainForm.ToGameFormButtonPressed += ToGameForm;
         }
 
         private void ToWorkWithArraysForm(object sender, EventArgs e)
@@ -29,6 +30,11 @@ namespace ApplicationLab6.Presenters
         private void ToGuessResultForm(object sender, EventArgs e)
         {
             _navigator.ShowGuessAnswerFrom();
+        }
+
+        private void ToGameForm(object sender, EventArgs e)
+        {
+            _navigator.ShowGameForm();
         }
 
 

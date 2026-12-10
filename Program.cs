@@ -1,4 +1,5 @@
 ﻿using ApplicationLab6.Fatories.Forms;
+using ApplicationLab6.Fatories.Presenters;
 using ApplicationLab6.Presenters;
 using System;
 using System.Collections.Generic;
@@ -20,13 +21,14 @@ namespace ApplicationLab6
             Application.SetCompatibleTextRenderingDefault(false);
 
             //factories
-            var guessResultPresenterFactory = new GuessResultFormPresenterFactory();
+            var guessResultPresenterFactory = new GuessResultPresenterFactory();
             var workWithArraysPresenterFactory = new WorkWithArraysPresenterFactory();
+            var gamePresenterFactory = new GamePresenterFactory();
 
             //basic setup
             var mainForm = new MainForm();
 
-            var navigator = new Navigator(mainForm, guessResultPresenterFactory, workWithArraysPresenterFactory);
+            var navigator = new Navigator(mainForm, guessResultPresenterFactory, workWithArraysPresenterFactory, gamePresenterFactory);
             var presenter = new MainFormPresenter(navigator, mainForm);
 
             Application.Run(presenter._mainForm);

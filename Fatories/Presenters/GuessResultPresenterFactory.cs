@@ -11,7 +11,7 @@ namespace ApplicationLab6.Fatories.Forms
     /// <summary>
     /// Фабрика представлений главной формы
     /// </summary>
-    internal class GuessResultFormPresenterFactory
+    internal class GuessResultPresenterFactory
     {
         /// <summary>
         /// Возвращает собранное представление главной формы
