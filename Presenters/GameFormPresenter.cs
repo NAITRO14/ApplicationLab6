@@ -2,6 +2,7 @@
 using ApplicationLab6.Models.GameLogic;
 using ApplicationLab6.Models.GameLogic.Chess.EventArguments;
 using ApplicationLab6.Views;
+using Chess.Exeptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,8 +43,26 @@ namespace ApplicationLab6.Presenters
 
         private void DoAction(object sender, GameEventArgs e)
         {
-            _model.DoAction(e.I, e.J);
-
+            try
+            {
+                _model.DoAction(e.I, e.J);
+            }
+            catch (ThereIsNoPieceException)
+            {
+                _view.ShowMessage("В этой клетке нет фигуры");
+            }
+            catch (ThereIsAnotherTeamTurnException)
+            {
+                _view.ShowMessage("Сейчас ход другой команды");
+            }
+            catch (ThereIsNoSquaresToGoException)
+            {
+                _view.ShowMessage("У выбранной фигуры нет клеток для хода");
+            }
+            catch (PieceCantGoThereException)
+            {
+                _view.ShowMessage("Фигура не может попасть в эту клетку из текущей позиции");
+            }
             UpdateData(this, EventArgs.Empty);
 
             _view.SwitchMenuButtonsState();

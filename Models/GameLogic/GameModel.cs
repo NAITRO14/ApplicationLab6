@@ -34,7 +34,7 @@ namespace ApplicationLab6.Models.GameLogic
                     var piece = tmp[i, j].storagedPiece;
 
                     if (piece != null) res[i, j] = piece.mySymbol;
-                    else res[i, j] = '*';
+                    else res[i, j] = '+';
                     
                 }
             }

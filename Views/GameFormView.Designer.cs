@@ -30,12 +30,13 @@
         {
             this.CancelMoveButton = new System.Windows.Forms.Button();
             this.TeamBarColor = new System.Windows.Forms.Label();
+            this.ColouredFrame = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // CancelMoveButton
             // 
             this.CancelMoveButton.Enabled = false;
-            this.CancelMoveButton.Location = new System.Drawing.Point(906, 84);
+            this.CancelMoveButton.Location = new System.Drawing.Point(906, 96);
             this.CancelMoveButton.Name = "CancelMoveButton";
             this.CancelMoveButton.Size = new System.Drawing.Size(256, 75);
             this.CancelMoveButton.TabIndex = 0;
@@ -44,16 +45,28 @@
             // 
             // TeamBarColor
             // 
-            this.TeamBarColor.Location = new System.Drawing.Point(770, 9);
+            this.TeamBarColor.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.TeamBarColor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.TeamBarColor.Location = new System.Drawing.Point(749, 21);
             this.TeamBarColor.Name = "TeamBarColor";
-            this.TeamBarColor.Size = new System.Drawing.Size(392, 72);
+            this.TeamBarColor.Size = new System.Drawing.Size(413, 72);
             this.TeamBarColor.TabIndex = 1;
+            // 
+            // ColouredFrame
+            // 
+            this.ColouredFrame.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.ColouredFrame.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.ColouredFrame.Location = new System.Drawing.Point(12, 9);
+            this.ColouredFrame.Name = "ColouredFrame";
+            this.ColouredFrame.Size = new System.Drawing.Size(731, 711);
+            this.ColouredFrame.TabIndex = 2;
             // 
             // GameFormView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1174, 729);
+            this.Controls.Add(this.ColouredFrame);
             this.Controls.Add(this.TeamBarColor);
             this.Controls.Add(this.CancelMoveButton);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
@@ -68,5 +81,6 @@
 
         private System.Windows.Forms.Button CancelMoveButton;
         private System.Windows.Forms.Label TeamBarColor;
+        private System.Windows.Forms.Label ColouredFrame;
     }
 }

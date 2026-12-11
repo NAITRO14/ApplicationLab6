@@ -10,8 +10,8 @@ namespace Chess
     /// </summary>
     internal class GeneralProjectSettings
     {
-        public static Color availableSquaresColor { get; set; } = Color.Yellow;
-        public static Color team1Color { get; set; } = Color.Cyan;
+        public static Color availableSquaresColor { get; set; } = Color.Brown;
+        public static Color team1Color { get; set; } = Color.CadetBlue;
         public static Color team2Color { get; set; } = Color.Green;
         public static char emptySquareFiller { get; set; }
         public const int fieldSize = 8;

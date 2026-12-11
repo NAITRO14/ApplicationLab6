@@ -71,7 +71,7 @@ namespace Chess.General
                             {
                                 res[i, j] = Color.White;
                             }
-                            else res[i, j] = Color.Yellow;
+                            else res[i, j] = GeneralProjectSettings.availableSquaresColor;
                         }
                         else
                         {

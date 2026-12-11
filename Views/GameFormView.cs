@@ -30,21 +30,31 @@ namespace ApplicationLab6.Views
 
         public void PaintBoard(Color[,] colouredBoard, Color curTeamColor)
         {
+            Color lastColor = Color.LightGray;
             for (int i = 0; i < colouredBoard.GetLength(0); i++)
             {
                 for (int j = 0; j < colouredBoard.GetLength(1); j++)
                 {
-                    _buttons[i, j].BackColor = colouredBoard[i, j];
-                }
+                    _buttons[i, j].ForeColor = colouredBoard[i, j];
 
+                    _buttons[i, j].BackColor = lastColor;
+                    SwitchColor(ref lastColor);
+                }
+                SwitchColor(ref lastColor);
             }
 
             TeamBarColor.BackColor = curTeamColor;
         }
 
+        private void SwitchColor(ref Color clr)
+        {
+            if (clr == Color.LightGray) clr = Color.Gray;
+            else clr = Color.LightGray;
+        }
+
         internal void InitGameField()
         {
-            int startX = 10, startY = 10;
+            int startX = 5, startY = 5;
             int width = 40, height = 40, space = 5;
 
             _buttons = new VisualFieldSquareInterface[8, 8];
@@ -60,11 +70,13 @@ namespace ApplicationLab6.Views
                     {
                         Size = new Size(width, height),
                         Location = new Point(x, y),
+                        Font = new Font(new FontFamily("Microsoft Sans Serif"), 18)
+
                     };
 
                     _buttons[i, j].Click += ActionOnField;
 
-                    this.Controls.Add(_buttons[i, j]);
+                    ColouredFrame.Controls.Add(_buttons[i, j]);
                 }
             }
 
@@ -93,10 +105,15 @@ namespace ApplicationLab6.Views
 
         }
 
-        internal void GameOver(GameOverArgs e)
+        public void GameOver(GameOverArgs e)
         {
             MessageBox.Show($"Игра Окончена, победила команда {e.TeamID}, цвет - {e.TeamColor.Name}");
             Close();
+        }
+
+        public void ShowMessage(string text)
+        {
+            MessageBox.Show(text, "Игра", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
