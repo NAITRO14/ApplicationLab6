@@ -86,6 +86,7 @@ namespace ApplicationLab6.Presenters
         {
             if (_model.IsAnswerCorrect(e.UsersAnswer))
             {
+                _view.StopTimer();
                 _view.ShowMessage("Верно! Вы угадали.", "Ответ пользователя", false);
                 _view.Close();
             }

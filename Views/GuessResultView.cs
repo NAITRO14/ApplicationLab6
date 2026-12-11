@@ -54,7 +54,9 @@ namespace ApplicationLab6.Views
                 TimeIsUp?.Invoke(this, EventArgs.Empty);
             }
         }
+
         public void StartTimer() { timer1.Start(); }
+        public void StopTimer() { timer1.Stop(); }
 
         private void SetNewArguments(object sender, EventArgs e)
         {
